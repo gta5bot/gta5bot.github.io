@@ -2,6 +2,8 @@
 <html lang="uk">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#232023" />
     <meta name="description" content="Stake Drop — десктопний помічник для STAKE RP." />
@@ -18,14 +20,7 @@
     <meta name="twitter:image" content="https://gta5bot.github.io/demo-poster.jpg" />
     <link rel="canonical" href="https://gta5bot.github.io/" />
     <link rel="icon" href="./logo1.ico" />
-    <script>
-      try {
-        var savedTheme = localStorage.getItem("stake-drop-site-theme");
-        if (savedTheme === "light" || (!savedTheme && matchMedia("(prefers-color-scheme: light)").matches)) {
-          document.documentElement.classList.add("light");
-        }
-      } catch (error) {}
-    </script>
+    <script src="./theme-init.js?v=1"></script>
     <link rel="stylesheet" href="./styles.css?v=2026-11-28-5" />
     <title>Stake Drop - STAKE RP</title>
   </head>
@@ -220,7 +215,7 @@
         </a>
         <p>Зроблено для спокійнішої гри.</p>
         <a class="footer-policy" href="https://t.me/Farm_StakeRP_Bot" target="_blank" rel="noopener noreferrer">Звʼязок</a>
-        <a class="footer-policy" href="./privacy.html?v=8" target="_blank" rel="noopener noreferrer">Політика конфіденційності</a>
+        <a class="footer-policy" href="./privacy.html?v=9" target="_blank" rel="noopener noreferrer">Політика конфіденційності</a>
         <span>© 2026 gta5bot</span>
       </div>
     </footer>
