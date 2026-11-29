@@ -60,6 +60,8 @@ const journeyDots = Array.from(document.querySelectorAll("[data-journey-dots] sp
 const panels = Array.from(document.querySelectorAll("[data-panel]"));
 const navLinks = Array.from(document.querySelectorAll("[data-nav-panel]"));
 const journeyMedia = window.matchMedia("(min-width: 861px)");
+const desktopQuery = window.matchMedia("(min-width: 861px)");
+const mobileHeaderQuery = window.matchMedia("(max-width: 860px)");
 
 let journeyTop = 0;
 let journeyRange = 1;
@@ -128,7 +130,9 @@ function restoreInitialScroll() {
     if (!Number.isFinite(y) || y <= 0) return;
     snapLockUntil = performance.now() + 1200;
     previousY = y;
+    lastScrollY = y;
     window.scrollTo(0, y);
+    header?.classList.remove("is-hidden");
   } catch (error) {}
 }
 
@@ -372,8 +376,6 @@ const demoStage = document.querySelector("[data-demo-stage]");
 const fullDemo = document.querySelector("[data-demo-full]");
 const demoOpenButton = document.querySelector("[data-demo-open]");
 const demoCloseButtons = document.querySelectorAll("[data-demo-close]");
-const desktopQuery = window.matchMedia("(min-width: 861px)");
-const mobileHeaderQuery = window.matchMedia("(max-width: 860px)");
 let lastFocused = null;
 let closeTimer;
 
