@@ -106,19 +106,30 @@ function renderJourney() {
 }
 
 /* Exact reveal height keeps the card animation smooth (no dead/max-height jump) */
+function measureFeatureReveal(card) {
+  const reveal = card.querySelector(".feature-reveal");
+  const inner = reveal?.querySelector(".feature-reveal__inner");
+  if (!reveal || !inner) return;
+  /* The panel is clipped while closed, so the inner block keeps its full height. */
+  const height = Math.ceil(inner.getBoundingClientRect().height) + 3;
+  reveal.style.setProperty("--reveal-height", `${height}px`);
+}
+
 function measureFeatureReveals() {
   document.querySelectorAll(".feature-card").forEach((card) => {
-    const reveal = card.querySelector(".feature-reveal");
-    const text = reveal?.querySelector("p");
-    if (!reveal || !text) return;
-    const height = Math.ceil(text.getBoundingClientRect().height + parseFloat(getComputedStyle(text).marginTop) + 16);
-    reveal.style.setProperty("--reveal-height", `${height}px`);
+    measureFeatureReveal(card);
 
     if (!card.dataset.revealBound) {
       card.dataset.revealBound = "1";
-      card.addEventListener("pointerenter", () => card.classList.add("is-open"));
+      card.addEventListener("pointerenter", () => {
+        measureFeatureReveal(card);
+        card.classList.add("is-open");
+      });
       card.addEventListener("pointerleave", () => card.classList.remove("is-open"));
-      card.addEventListener("focusin", () => card.classList.add("is-open"));
+      card.addEventListener("focusin", () => {
+        measureFeatureReveal(card);
+        card.classList.add("is-open");
+      });
       card.addEventListener("focusout", () => card.classList.remove("is-open"));
       /* Mouse focus on a card inside the sliding track can shift the page. */
       card.addEventListener("mousedown", (event) => event.preventDefault());
@@ -126,6 +137,7 @@ function measureFeatureReveals() {
   });
 }
 measureFeatureReveals();
+document.fonts?.ready.then(measureFeatureReveals);
 
 /* Keep a card open only while the pointer (or keyboard focus) is really on it */
 let cardHoverFrame = 0;
