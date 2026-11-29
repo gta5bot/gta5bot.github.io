@@ -105,15 +105,30 @@ function renderJourney() {
   setActivePanel(active);
 }
 
-/* Remember the horizontal offset so a reload cannot flash the first panel. */
+/* Remember the horizontal offset and scroll position so a reload cannot
+   flash the first panel or fight the browser's own scroll restoration. */
 function persistJourneyOffset() {
-  if (!journeyTrack || !journeyMedia.matches) return;
   const segments = Math.max(panels.length - 1, 1);
   const raw = (window.scrollY - journeyTop) / journeyRange;
   const clamped = Math.min(Math.max(raw, 0), 1);
-  const x = (-clamped * segments * window.innerWidth).toFixed(2) + "px";
+  const x = journeyMedia.matches ? (-clamped * segments * window.innerWidth).toFixed(2) + "px" : "0px";
   try {
     sessionStorage.setItem("stake-drop-journey-x", x);
+    sessionStorage.setItem("stake-drop-scroll-y", String(Math.round(window.scrollY)));
+    sessionStorage.setItem("stake-drop-scroll-vw", String(window.innerWidth));
+  } catch (error) {}
+}
+
+function restoreInitialScroll() {
+  try {
+    const savedY = sessionStorage.getItem("stake-drop-scroll-y");
+    const savedVw = parseInt(sessionStorage.getItem("stake-drop-scroll-vw"), 10);
+    if (savedY === null || !Number.isFinite(savedVw) || Math.abs(savedVw - window.innerWidth) > 60) return;
+    const y = parseInt(savedY, 10);
+    if (!Number.isFinite(y) || y <= 0) return;
+    snapLockUntil = performance.now() + 1200;
+    previousY = y;
+    window.scrollTo(0, y);
   } catch (error) {}
 }
 
@@ -296,6 +311,7 @@ function onScroll() {
 }
 
 measureJourney();
+restoreInitialScroll();
 renderJourney();
 syncHeader(window.scrollY);
 window.addEventListener("scroll", onScroll, { passive: true });
