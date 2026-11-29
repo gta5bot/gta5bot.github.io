@@ -36,13 +36,6 @@
 
   button?.addEventListener("click", function () {
     apply(!isLight(), true);
-    if (button.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      /* Animate `scale` (not `transform`) so the mobile centering stays intact. */
-      button.animate(
-        [{ scale: "1" }, { scale: "0.92" }, { scale: "1" }],
-        { duration: 320, easing: "ease-out" }
-      );
-    }
   });
 
   window.addEventListener("storage", function (event) {
