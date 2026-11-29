@@ -27,7 +27,9 @@
 GitHub Pages не дозволяє задавати власні HTTP-заголовки, тому в HTML додано
 `Content-Security-Policy` і `Referrer-Policy` через `<meta>`. У репозиторії є
 файл `_headers` з повним набором заголовків — він працює на **Cloudflare Pages /
-Netlify**, але **ігнорується GitHub Pages**.
+Netlify**, але **ігнорується GitHub Pages**. Файл `.nojekyll` додано, щоб Jekyll
+не викидав `_headers` зі збірки (файл буде доступний як звичайний текст, але
+заголовки з нього GitHub Pages усе одно не застосує).
 
 Якщо сайт проксований через Cloudflare, застосуйте заголовки так:
 
