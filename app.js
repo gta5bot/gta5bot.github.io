@@ -125,15 +125,19 @@ function restoreInitialScroll() {
   try {
     const savedY = sessionStorage.getItem("stake-drop-scroll-y");
     const savedVw = parseInt(sessionStorage.getItem("stake-drop-scroll-vw"), 10);
-    if (savedY === null || !Number.isFinite(savedVw) || Math.abs(savedVw - window.innerWidth) > 60) return;
-    const y = parseInt(savedY, 10);
-    if (!Number.isFinite(y) || y <= 0) return;
-    snapLockUntil = performance.now() + 1200;
-    previousY = y;
-    lastScrollY = y;
-    window.scrollTo(0, y);
-    header?.classList.remove("is-hidden");
+    if (savedY !== null && Number.isFinite(savedVw) && Math.abs(savedVw - window.innerWidth) <= 60) {
+      const y = parseInt(savedY, 10);
+      if (Number.isFinite(y) && y > 0) {
+        snapLockUntil = performance.now() + 1200;
+        previousY = y;
+        lastScrollY = y;
+        window.scrollTo(0, y);
+        header?.classList.remove("is-hidden");
+      }
+    }
   } catch (error) {}
+  /* Reveal only after the saved position has been applied. */
+  document.documentElement.classList.remove("is-restoring");
 }
 
 /* Exact reveal height keeps the card animation smooth (no dead/max-height jump) */

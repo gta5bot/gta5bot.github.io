@@ -28,6 +28,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 104px; background: var(--bg); }
+html.is-restoring body { visibility: hidden; }
 body {
   margin: 0;
   background-color: var(--bg);
