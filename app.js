@@ -105,6 +105,18 @@ function renderJourney() {
   setActivePanel(active);
 }
 
+/* Remember the horizontal offset so a reload cannot flash the first panel. */
+function persistJourneyOffset() {
+  if (!journeyTrack || !journeyMedia.matches) return;
+  const segments = Math.max(panels.length - 1, 1);
+  const raw = (window.scrollY - journeyTop) / journeyRange;
+  const clamped = Math.min(Math.max(raw, 0), 1);
+  const x = (-clamped * segments * window.innerWidth).toFixed(2) + "px";
+  try {
+    sessionStorage.setItem("stake-drop-journey-x", x);
+  } catch (error) {}
+}
+
 /* Exact reveal height keeps the card animation smooth (no dead/max-height jump) */
 function measureFeatureReveal(card) {
   const reveal = card.querySelector(".feature-reveal");
@@ -304,6 +316,13 @@ window.addEventListener("load", () => {
   measureJourney();
   measureFeatureReveals();
   renderJourney();
+});
+window.addEventListener("pageshow", () => {
+  measureJourney();
+  renderJourney();
+});
+["pagehide", "beforeunload"].forEach((type) => {
+  window.addEventListener(type, persistJourneyOffset);
 });
 journeyMedia.addEventListener?.("change", () => {
   measureJourney();

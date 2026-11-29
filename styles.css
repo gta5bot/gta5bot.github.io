@@ -876,7 +876,7 @@ html.demo-lock body { overflow: hidden; overscroll-behavior: none; }
     display: flex;
     height: 100%;
     will-change: transform;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(var(--journey-initial-x, 0px), 0, 0);
   }
   .panel {
     flex: 0 0 100vw;
